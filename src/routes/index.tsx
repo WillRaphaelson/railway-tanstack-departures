@@ -28,13 +28,19 @@ function DeparturesBoard() {
           <p>Sample timetable · Local time</p>
         </div>
         <nav className="destinations" aria-label="Filter by destination">
-          <Link to="/" search={{}} aria-current={!destination ? 'true' : undefined}>All trains</Link>
+          <Link
+            to="/"
+            search={{ destination: undefined }}
+            activeOptions={{ exact: true, includeSearch: true, explicitUndefined: true }}
+          >
+            All trains
+          </Link>
           {destinations.map((station) => (
             <Link
               key={station}
               to="/"
               search={{ destination: station }}
-              aria-current={destination === station ? 'true' : undefined}
+              activeOptions={{ exact: true, includeSearch: true }}
             >
               {station}
             </Link>
