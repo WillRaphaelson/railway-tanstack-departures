@@ -1,13 +1,21 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { getDepartures } from '../departures.functions'
 
 export const Route = createFileRoute('/')({
+  validateSearch: (search: Record<string, unknown>): { destination?: string } => ({
+    destination: typeof search.destination === 'string' ? search.destination : undefined,
+  }),
   loader: () => getDepartures(),
   component: DeparturesBoard,
 })
 
 function DeparturesBoard() {
   const trains = Route.useLoaderData()
+  const { destination } = Route.useSearch()
+  const destinations = [...new Set(trains.map((train) => train.destination))].sort()
+  const visibleTrains = destination
+    ? trains.filter((train) => train.destination === destination)
+    : trains
   return (
     <main className="station">
       <header className="station-header">
@@ -19,6 +27,19 @@ function DeparturesBoard() {
           <h1 id="heading">Departures</h1>
           <p>Sample timetable · Local time</p>
         </div>
+        <nav className="destinations" aria-label="Filter by destination">
+          <Link to="/" search={{}} aria-current={!destination ? 'true' : undefined}>All trains</Link>
+          {destinations.map((station) => (
+            <Link
+              key={station}
+              to="/"
+              search={{ destination: station }}
+              aria-current={destination === station ? 'true' : undefined}
+            >
+              {station}
+            </Link>
+          ))}
+        </nav>
         <table className="board">
           <thead>
             <tr>
@@ -29,7 +50,7 @@ function DeparturesBoard() {
             </tr>
           </thead>
           <tbody>
-            {trains.map(({ time, service, destination, platform, status }) => (
+            {visibleTrains.map(({ time, service, destination, platform, status }) => (
               <tr key={service}>
                 <td><time dateTime={time}>{time}</time></td>
                 <td><strong>{destination}</strong><small>{service}</small></td>
@@ -37,6 +58,9 @@ function DeparturesBoard() {
                 <td><span className="status" data-status={status}>{status}</span></td>
               </tr>
             ))}
+            {visibleTrains.length === 0 && (
+              <tr><td colSpan={4}>No trains to this destination.</td></tr>
+            )}
           </tbody>
         </table>
       </section>
