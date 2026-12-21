@@ -26,6 +26,14 @@ body { margin: 0; min-width: 290px; }
 .board-heading { padding: 2.8rem 0 1.1rem; }
 h1 { margin: 0; line-height: .95; font-size: clamp(3rem, 10vw, 7rem); font-weight: 650; letter-spacing: -.077em; }
 .board-heading p { margin: 1rem 0 0; color: #b8b9ae; }
+.destinations { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .8rem; }
+.destinations a {
+  border: 1px solid #6f786f;
+  color: #f7f2df;
+  text-decoration: none;
+  padding: .35rem .65rem;
+}
+.destinations a[aria-current] { border-color: #efb65f; background: #efb65f; color: #191b17; }
 .board { width: 100%; border-collapse: separate; border-spacing: 0 .3rem; text-align: left; }
 th {
   color: #b8b9ae;
